@@ -33,7 +33,7 @@ spec:
             - name: DOMAIN
               value: https://vaultwarden-k8s.tail274d3c.ts.net
             - name: DATABASE_URL
-              value: /data/db.sqlite3
+              value: sqlite:///data/db.sqlite3
             - name: ROCKET_PORT
               value: "8080"
             - name: LOG_LEVEL
