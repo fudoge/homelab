@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: couchdb
+resources:
+  - namespace.yaml
+  - secret.sops.yaml
+  - storage.yaml
+  - service.yaml
+  - statefulset.yaml
+  - ingress.yaml
+configMapGenerator:
+  - name: couchdb-config
+    files:
+      - couchdb.ini
