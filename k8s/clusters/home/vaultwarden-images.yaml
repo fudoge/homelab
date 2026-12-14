@@ -1,0 +1,48 @@
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: vaultwarden
+  namespace: flux-system
+spec:
+  image: docker.io/vaultwarden/server
+  interval: 24h
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: vaultwarden
+  namespace: flux-system
+spec:
+  filterTags:
+    extract: ""
+    pattern: ^1\.37\.[0-9]+$
+  imageRepositoryRef:
+    name: vaultwarden
+  policy:
+    semver:
+      range: '>=1.37.5 <1.38.0'
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageUpdateAutomation
+metadata:
+  name: vaultwarden
+  namespace: flux-system
+spec:
+  git:
+    checkout:
+      ref:
+        branch: main
+    commit:
+      author:
+        email: flux-system@users.noreply.github.com
+        name: flux-system
+    push:
+      branch: main
+  interval: 1h0m0s
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  update:
+    path: ./k8s/apps/vaultwarden
+    strategy: Setters
