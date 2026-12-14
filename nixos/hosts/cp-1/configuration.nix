@@ -110,6 +110,11 @@
       user = "1020";
       group = "1020";
     };
+    "/var/lib/rancher/k3s/storage/couchdb".d = {
+      mode = "0770";
+      user = "5984";
+      group = "5984";
+    };
   };
 
   time.timeZone = "Asia/Seoul";
