@@ -110,6 +110,11 @@
       user = "1020";
       group = "1020";
     };
+    "/var/lib/rancher/k3s/storage/vaultwarden".d = {
+      mode = "0700";
+      user = "1030";
+      group = "1030";
+    };
     "/var/lib/rancher/k3s/storage/couchdb".d = {
       mode = "0770";
       user = "5984";
