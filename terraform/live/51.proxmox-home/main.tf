@@ -22,25 +22,6 @@ data "terraform_remote_state" "templates" {
   }
 }
 
-module "couchdb" {
-  source       = "../../modules/proxmox_lxc_container"
-  node_name    = local.node_name
-  description  = "CouchDB LXC"
-  datastore_id = local.local_datastore_id
-  protection   = false
-
-  vm_id             = 500
-  network_interface = "vmbr0"
-  disk_size         = 32
-  hostname          = "couchdb"
-
-  template_file_id = "local:vztmpl/debian-13-standard_13.1-2_amd64.tar.zst"
-  os_type          = "debian"
-  ssh_keys         = local.ssh_keys
-
-  tags = ["debian", "couchdb", "obsidian"]
-}
-
 module "k8s" {
   source = "../../modules/proxmox_vm"
 
